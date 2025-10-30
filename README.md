@@ -27,7 +27,7 @@
 ## Setup
 
 1. **Install dependencies**
-   Run:
+   After cloning the repository run:
    npm install
 
 2. **Create an environment file**
