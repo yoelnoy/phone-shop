@@ -2,7 +2,7 @@ import { useState } from "react";
 import { TextField } from "@mui/material";
 
 interface Props {
-  onSearch?: (value: string) => void;
+  onSearch: (value: string) => void;
 }
 
 const SearchBar = ({ onSearch }: Props) => {
@@ -11,7 +11,7 @@ const SearchBar = ({ onSearch }: Props) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setTerm(value);
-    onSearch?.(value);
+    onSearch(value);
   };
 
   return (

@@ -4,9 +4,22 @@ import ProductCard from "../components/ProductCard";
 import SearchBar from "../components/SearchBar";
 import Spinner from "../components/Spinner";
 import ErrorComponent from "../components/ErrorComponent";
+import { useState } from "react";
 
 const ProductList = () => {
   const { data, isLoading, error } = useGetProducts();
+
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const filteredProducts = data
+    ? data.filter((p) => {
+        const term = searchTerm.toLowerCase();
+        return (
+          p.brand.toLowerCase().includes(term) ||
+          p.model.toLowerCase().includes(term)
+        );
+      })
+    : [];
 
   return (
     <>
@@ -28,7 +41,7 @@ const ProductList = () => {
               Products
             </Typography>
             <Box width={{ xs: "100%", sm: 250, md: 300 }}>
-              <SearchBar />
+              <SearchBar onSearch={setSearchTerm} />
             </Box>
           </Stack>
 
@@ -38,7 +51,7 @@ const ProductList = () => {
             justifyContent="space-between"
             gap={2}
           >
-            {data?.map((product) => (
+            {filteredProducts?.map((product) => (
               <Box
                 key={product.id}
                 flexBasis={{
