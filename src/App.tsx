@@ -1,10 +1,15 @@
 import { BrowserRouter } from "react-router-dom";
 import AppRouter from "./router/AppRouter";
+import MainLayout from "./layouts/MainLayout";
 
-export default function App() {
+const App = () => {
   return (
     <BrowserRouter>
-      <AppRouter />
+      <MainLayout>
+        <AppRouter />
+      </MainLayout>
     </BrowserRouter>
   );
-}
+};
+
+export default App;
