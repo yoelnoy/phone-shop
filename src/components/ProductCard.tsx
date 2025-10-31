@@ -17,7 +17,8 @@ const ProductCard = ({ product }: Props) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate(`/product/${product.id}`);
+    const encodedProductId = encodeURIComponent(product.id);
+    navigate(`/product/${encodedProductId}`);
   };
 
   return (

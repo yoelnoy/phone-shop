@@ -11,7 +11,8 @@ import ProductActions from "../components/ProductActions";
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const { data: product, isLoading, error } = useGetProductDetail(id || "");
+  const decodedId = decodeURIComponent(id || "");
+  const { data: product, isLoading, error } = useGetProductDetail(decodedId);
 
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedStorage, setSelectedStorage] = useState("");
