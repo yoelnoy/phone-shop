@@ -1,10 +1,10 @@
-export interface Product {
+export type Product = {
   id: string;
   brand: string;
   model: string;
   price: string | number;
   imgUrl: string;
-}
+};
 
 export interface ProductDetail extends Product {
   cpu: string;
@@ -22,12 +22,12 @@ export interface ProductDetail extends Product {
   };
 }
 
-export interface AddToCartPayload {
+export type AddToCartPayload = {
   id: string;
   colorCode: string;
   storageCode: string;
-}
+};
 
-export interface AddToCartResponse {
+export type AddToCartResponse = {
   count: number;
-}
+};

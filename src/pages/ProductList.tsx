@@ -1,4 +1,4 @@
-import { Stack, Typography, Box } from "@mui/material";
+import { Stack, Typography, Box, useTheme } from "@mui/material";
 import { useGetProducts } from "../hooks/useGetProducts";
 import ProductCard from "../components/ProductCard";
 import SearchBar from "../components/SearchBar";
@@ -7,6 +7,7 @@ import ErrorComponent from "../components/ErrorComponent";
 import { useState } from "react";
 
 const ProductList = () => {
+  const theme = useTheme();
   const { data, isLoading, error } = useGetProducts();
 
   const [searchTerm, setSearchTerm] = useState<string>("");
@@ -34,8 +35,14 @@ const ProductList = () => {
             justifyContent="space-between"
             alignItems={{ xs: "stretch", sm: "center" }}
             spacing={2}
-            mb={3}
-            width={"100%"}
+            sx={{
+              position: "sticky",
+              top: 0,
+              pb: 1,
+              width: "100%",
+              zIndex: 1,
+              backgroundColor: theme.palette.background.default,
+            }}
           >
             <Typography variant="h5" fontWeight={600}>
               Products
@@ -49,21 +56,31 @@ const ProductList = () => {
             display="flex"
             flexWrap="wrap"
             justifyContent="space-between"
-            gap={2}
+            sx={{
+              px: 0.5,
+              mt: 8,
+              gap: 2,
+            }}
           >
-            {filteredProducts?.map((product) => (
-              <Box
-                key={product.id}
-                flexBasis={{
-                  xs: "100%",
-                  sm: "48%",
-                  md: "23%",
-                }}
-                flexGrow={1}
-              >
-                <ProductCard product={product} />
-              </Box>
-            ))}
+            {filteredProducts?.length > 0 ? (
+              <>
+                {filteredProducts?.map((product) => (
+                  <Box
+                    key={product.id}
+                    flexBasis={{
+                      xs: "100%",
+                      sm: "48%",
+                      md: "23%",
+                    }}
+                    flexGrow={1}
+                  >
+                    <ProductCard product={product} />
+                  </Box>
+                ))}
+              </>
+            ) : (
+              <Typography>No matching products found</Typography>
+            )}
           </Box>
         </>
       )}

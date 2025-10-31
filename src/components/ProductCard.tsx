@@ -1,4 +1,5 @@
 import {
+  Box,
   Card,
   CardActionArea,
   CardContent,
@@ -33,12 +34,16 @@ const ProductCard = ({ product }: Props) => {
           <Typography variant="subtitle1" fontWeight={600}>
             {product.brand}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {product.model}
-          </Typography>
-          <Typography variant="subtitle2" mt={1}>
-            {product.price}€
-          </Typography>
+          <Box
+            display={"flex"}
+            justifyContent="space-between"
+            alignContent={"center"}
+          >
+            <Typography variant="body2" color="text.secondary">
+              {product.model}
+            </Typography>
+            <Typography variant="subtitle2">{product.price}€</Typography>
+          </Box>
         </CardContent>
       </CardActionArea>
     </Card>
