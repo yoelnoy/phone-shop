@@ -17,15 +17,15 @@ export interface ProductDetail extends Product {
   dimentions: string;
   weight: string;
   options: {
-    colors: { code: string; name: string }[];
-    storages: { code: string; name: string }[];
+    colors: { code: number; name: string }[];
+    storages: { code: number; name: string }[];
   };
 }
 
 export type AddToCartPayload = {
   id: string;
-  colorCode: string;
-  storageCode: string;
+  colorCode: number;
+  storageCode: number;
 };
 
 export type AddToCartResponse = {

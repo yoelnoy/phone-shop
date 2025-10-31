@@ -14,8 +14,8 @@ const ProductDetail = () => {
   const decodedId = decodeURIComponent(id || "");
   const { data: product, isLoading, error } = useGetProductDetail(decodedId);
 
-  const [selectedColor, setSelectedColor] = useState("");
-  const [selectedStorage, setSelectedStorage] = useState("");
+  const [selectedColor, setSelectedColor] = useState(0);
+  const [selectedStorage, setSelectedStorage] = useState(0);
   const [openSnackbar, setOpenSnackbar] = useState(false);
 
   const { mutate: addToCart, isPending, isSuccess } = useAddToCart();
@@ -32,8 +32,8 @@ const ProductDetail = () => {
   useEffect(() => {
     if (isSuccess) {
       setOpenSnackbar(true);
-      setSelectedColor("");
-      setSelectedStorage("");
+      setSelectedColor(0);
+      setSelectedStorage(0);
     }
   }, [isSuccess]);
 

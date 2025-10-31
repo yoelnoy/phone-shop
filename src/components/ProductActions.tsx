@@ -15,18 +15,18 @@ import { useEffect } from "react";
 
 type ProductDescriptionProps = {
   product: ProductDetail;
-  selectedColor: string;
-  selectedStorage: string;
+  selectedColor: number;
+  selectedStorage: number;
   isPending: boolean;
   isSuccess: boolean;
   openSnackbar: boolean;
-  setSelectedColor: (value: string) => void;
-  setSelectedStorage: (value: string) => void;
+  setSelectedColor: (value: number) => void;
+  setSelectedStorage: (value: number) => void;
   setOpenSnackbar: (value: boolean) => void;
   handleAddToCart: (payload: {
     id: string;
-    colorCode: string;
-    storageCode: string;
+    colorCode: number;
+    storageCode: number;
   }) => void;
 };
 function ProductActions({
