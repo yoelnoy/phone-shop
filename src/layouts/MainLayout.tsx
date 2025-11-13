@@ -20,7 +20,6 @@ const MainLayout = ({ children }: MainLayoutProps) => (
       maxWidth={false}
       sx={{
         px: { xs: 2, sm: 4, md: 6 },
-        mt: 4,
         flexGrow: 1,
         overflow: "auto",
         width: "100%",

@@ -61,7 +61,7 @@ function ProductActions({
         Choose options:
       </Typography>
 
-      <Stack spacing={2} maxWidth={250}>
+      <Stack spacing={2}>
         <FormControl fullWidth>
           <InputLabel>Color</InputLabel>
           <Select

@@ -8,6 +8,7 @@ import BackButton from "../components/BackButton";
 import { useAddToCart } from "../hooks/useAddToCart";
 import ProductDescription from "../components/ProductDescription";
 import ProductActions from "../components/ProductActions";
+import { HEADER_HEIGHT } from "../utils/constants";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -44,9 +45,8 @@ const ProductDetail = () => {
       ) : error ? (
         <ErrorComponent />
       ) : (
-        <Box>
+        <Box sx={{ pt: `${HEADER_HEIGHT}px`, mt: 4 }}>
           <BackButton />
-
           <Box
             sx={{
               display: "flex",

@@ -5,10 +5,12 @@ import {
   Toolbar,
   Typography,
   Link as MuiLink,
+  Box,
 } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import { useCartCount } from "../hooks/useCartCount";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { HEADER_HEIGHT } from "../utils/constants";
 
 const Header = () => {
   const { count } = useCartCount();
@@ -18,10 +20,10 @@ const Header = () => {
 
   return (
     <AppBar
-      position="static"
+      position="fixed"
       color="default"
       elevation={1}
-      sx={{ mb: 1, height: 64 }}
+      sx={{ height: HEADER_HEIGHT }}
     >
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Typography
@@ -38,21 +40,30 @@ const Header = () => {
           Phone Shop
         </Typography>
 
-        {isProductDetailPage && (
-          <Breadcrumbs
-            aria-label="breadcrumb"
-            sx={{ mt: 1, fontSize: "0.875rem" }}
-          >
-            <MuiLink component={Link} to="/" underline="hover" color="inherit">
-              Home
-            </MuiLink>
-            <Typography color="text.primary">Product Details</Typography>
-          </Breadcrumbs>
-        )}
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent={"center"}
+          gap={4}
+        >
+          {isProductDetailPage && (
+            <Breadcrumbs aria-label="breadcrumb">
+              <MuiLink
+                component={Link}
+                to="/"
+                underline="hover"
+                color="inherit"
+              >
+                Home
+              </MuiLink>
+              <Typography color="text.primary">Product Details</Typography>
+            </Breadcrumbs>
+          )}
 
-        <Badge badgeContent={count} color="primary">
-          <ShoppingCartIcon />
-        </Badge>
+          <Badge badgeContent={count} color="primary">
+            <ShoppingCartIcon />
+          </Badge>
+        </Box>
       </Toolbar>
     </AppBar>
   );

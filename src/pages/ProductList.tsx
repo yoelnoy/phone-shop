@@ -33,11 +33,11 @@ const ProductList = () => {
           <Stack
             direction={{ xs: "column", sm: "row" }}
             justifyContent="space-between"
-            alignItems={{ xs: "stretch", sm: "center" }}
             spacing={2}
             sx={{
               position: "sticky",
-              top: 0,
+              top: 55,
+              pt: 6,
               pb: 1,
               width: "100%",
               zIndex: 1,
@@ -55,10 +55,11 @@ const ProductList = () => {
           <Box
             display="flex"
             flexWrap="wrap"
-            justifyContent="space-between"
+            justifyContent="flex-start"
             sx={{
               px: 0.5,
-              mt: 8,
+              mt: 10,
+              pb: 1,
               gap: 2,
             }}
           >
@@ -72,7 +73,6 @@ const ProductList = () => {
                       sm: "48%",
                       md: "23%",
                     }}
-                    flexGrow={1}
                   >
                     <ProductCard product={product} />
                   </Box>
